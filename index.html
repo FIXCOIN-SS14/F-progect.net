@@ -260,35 +260,15 @@ a.tile:active { transform: translateY(-1px); }
 .row .val.dark { color: var(--ink); }
 .row.author .val { color: var(--accent); }
 
-/* ---------- Секретная ссылка в авторе ---------- */
+/* ---------- Имя автора: внешне обычный текст ---------- */
 .author-link {
   cursor: default;
   user-select: none;
   -webkit-user-select: none;
-  transition: color .25s, text-shadow .25s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.author-link:focus-visible {
-  outline: 1px dashed rgba(201, 242, 77, .55);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-.author-link.pressed { text-shadow: 0 0 12px rgba(201, 242, 77, .55); }
-
-.ticks { display: inline-flex; gap: 3px; margin-left: 9px; }
-
-.ticks i {
-  display: block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-  opacity: .9;
-  animation: tickIn .22s var(--ease) both;
-}
-
-@keyframes tickIn { from { transform: scale(0); opacity: 0; } }
+.author-link:focus { outline: none; }
 
 /* ---------- Телефон ---------- */
 @media (max-width: 640px) {
@@ -336,9 +316,7 @@ a.tile:active { transform: translateY(-1px); }
     <div class="row author">
       <span>составитель</span>
       <span class="dots"></span>
-      <span class="val author-link" id="authorLink" role="button" tabindex="0"
-            aria-label="Автор — OriTheProtogen">OriTheProtogen</span>
-      <span class="ticks" id="ticks" aria-hidden="true"></span>
+      <span class="val author-link" id="authorLink">OriTheProtogen</span>
     </div>
     <div class="row">
       <span>разделов</span>
@@ -406,38 +384,28 @@ document.getElementById("status").textContent =
    ===================================================== */
 const SECRET_URL = "https://bio-creator.pages.dev/";
 
-/* пасхалка: пять кликов по имени автора открывают личную страницу */
+/* пасхалка: пять кликов по имени автора открывают личную страницу.
+   Без подсветки, без точек, без курсора-указателя — снаружи имя
+   выглядит и ведёт себя как обычный текст. */
 (() => {
   const link = document.getElementById("authorLink");
-  const ticks = document.getElementById("ticks");
   const NEED = 5;
   let count = 0;
   let timer = null;
 
-  function reset() {
-    count = 0;
-    ticks.innerHTML = "";
-    link.classList.remove("pressed");
-  }
-
-  function hit() {
+  link.addEventListener("click", () => {
     if (!SECRET_URL) return;
+
     count++;
-    ticks.innerHTML = "<i></i>".repeat(count);
-    link.classList.add("pressed");
     clearTimeout(timer);
 
     if (count >= NEED) {
-      timer = setTimeout(() => { window.location.href = SECRET_URL; }, 220);
+      count = 0;
+      setTimeout(() => { window.location.href = SECRET_URL; }, 200);
       return;
     }
 
-    timer = setTimeout(reset, 1500);
-  }
-
-  link.addEventListener("click", hit);
-  link.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hit(); }
+    timer = setTimeout(() => { count = 0; }, 1500);
   });
 })();
 
