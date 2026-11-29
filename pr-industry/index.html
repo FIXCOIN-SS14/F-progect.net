@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070708">
+<meta name="description" content="PR Industry — внутренний архив корпорации: лор, отделы и личные дела сотрудников.">
+<title>PR Industry — архив</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   PR INDUSTRY — внутренний архив
+   Общий каркас + тема под каждого сотрудника
+   ===================================================== */
+
+:root {
+  --bg: #070708;
+  --ink: #ecebe5;
+  --muted: #8b8b80;
+  --faint: #5a5a54;
+  --line: rgba(255, 255, 255, .09);
+
+  --accent: #ffe600;
+  --accent-2: #ffb800;
+  --panel: #0e0e0d;
+  --panel-2: #131312;
+
+  --radius: 4px;
+  --head: "Oswald", "Arial Narrow", sans-serif;
+  --hw: 500;
+  --hls: .01em;
+  --htr: uppercase;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --side: 248px;
+}
+
+/* ---------- ТЕМЫ ---------- */
+
+/* Ори — главный инженер. Жёлтый, промышленный */
+body[data-theme="ori"] {
+  --accent: #ffe600;
+  --accent-2: #ffb800;
+  --radius: 4px;
+  --head: "Oswald", sans-serif;
+  --hw: 500;
+}
+
+/* Кира — оружейный цех. Красный, резкий, рубленый */
+body[data-theme="kira"] {
+  --accent: #ff3b47;
+  --accent-2: #ff8a3d;
+  --panel: #100c0c;
+  --panel-2: #171010;
+  --radius: 0px;
+  --head: "Oswald", sans-serif;
+  --hw: 600;
+  --hls: .02em;
+}
+
+/* Сайрен — бытовой дивизион. Синий, мягкий, аккуратный */
+body[data-theme="sayren"] {
+  --accent: #7aa2ff;
+  --accent-2: #b7c8ff;
+  --panel: #0d0e12;
+  --panel-2: #12141a;
+  --radius: 16px;
+  --head: "Playfair Display", Georgia, serif;
+  --hw: 400;
+  --hls: 0;
+  --htr: none;
+}
+
+/* Гром — безопасность. Янтарный, тяжёлый */
+body[data-theme="grom"] {
+  --accent: #ff9f2e;
+  --accent-2: #ff6a00;
+  --panel: #0f0d0a;
+  --panel-2: #16120c;
+  --radius: 0px;
+  --head: "Russo One", "Oswald", sans-serif;
+  --hw: 400;
+  --hls: .04em;
+}
+
+/* Ноль — системный отдел. Зелёный, терминальный */
+body[data-theme="null"] {
+  --accent: #7dff9b;
+  --accent-2: #29d67a;
+  --panel: #0a0f0c;
+  --panel-2: #0d1410;
+  --radius: 2px;
+  --head: "JetBrains Mono", monospace;
+  --hw: 500;
+  --hls: -.01em;
+  --body: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background .4s;
+}
+
+/* фоновые акценты темы */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20% -10% auto auto;
+  width: 70vw;
+  height: 70vw;
+  max-width: 900px;
+  max-height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 11%, transparent), transparent 62%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background .5s;
+}
+
+body[data-theme="kira"]::before {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background:
+    linear-gradient(118deg, color-mix(in srgb, var(--accent) 13%, transparent) 0 18%, transparent 42%),
+    repeating-linear-gradient(118deg, transparent 0 46px, rgba(255, 255, 255, .014) 46px 47px);
+}
+
+body[data-theme="sayren"]::before {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background:
+    radial-gradient(60% 50% at 78% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
+}
+
+body[data-theme="grom"]::before {
+  border-radius: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%);
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 60vh;
+  max-width: none;
+  max-height: none;
+}
+
+body[data-theme="null"]::before {
+  border-radius: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 5%, transparent) 1px, transparent 1px) 0 0 / 100% 3px,
+    radial-gradient(70% 55% at 50% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+/* ---------- Верхняя полоса ---------- */
+.hazard {
+  height: 7px;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 12px, #0a0a09 12px 24px);
+  transition: background .4s;
+}
+
+body[data-theme="kira"] .hazard { background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, #0a0a09 8px 16px); }
+body[data-theme="sayren"] .hazard,
+body[data-theme="null"] .hazard { display: none; }
+body[data-theme="grom"] .hazard { height: 9px; }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px clamp(16px, 3vw, 28px);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  transition: color .2s, border-color .2s, transform .3s var(--ease);
+}
+
+.back:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateX(-2px); }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brand .dotmark {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  transition: background .4s;
+  animation: blink 4s steps(1) infinite;
+}
+
+@keyframes blink { 0%, 95%, 100% { opacity: 1; } 96% { opacity: .25; } }
+
+.code {
+  margin-left: auto;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  font: 400 10px/1 var(--mono);
+  letter-spacing: .14em;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: color .3s, border-color .3s, background .3s;
+}
+
+/* ---------- Каркас: слева вкладки, справа страница ---------- */
+.shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.side {
+  position: sticky;
+  top: 57px;
+  flex: none;
+  width: var(--side);
+  height: calc(100vh - 57px);
+  overflow-y: auto;
+  padding: 22px 14px 40px;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.side-title {
+  margin: 0 10px 14px;
+  font: 400 9px/1 var(--mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.side-group {
+  margin: 18px 10px 7px;
+  font: 400 9px/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  opacity: .8;
+}
+
+.side-group:first-of-type { margin-top: 0; }
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) * .8);
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.3;
+  transition: color .2s, background .2s, border-color .2s, padding-left .28s var(--ease);
+}
+
+.tab .pip {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pip, var(--faint));
+  opacity: .55;
+  transition: opacity .25s, box-shadow .25s, transform .25s;
+}
+
+.tab .t-name { display: block; }
+.tab .t-role {
+  display: block;
+  margin-top: 2px;
+  font: 400 9.5px/1.3 var(--mono);
+  letter-spacing: .06em;
+  color: var(--faint);
+  transition: color .2s;
+}
+
+.tab:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+
+.tab.active {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--pip, var(--accent)) 12%, transparent);
+  border-color: color-mix(in srgb, var(--pip, var(--accent)) 30%, transparent);
+}
+
+.tab.active .pip { opacity: 1; box-shadow: 0 0 12px var(--pip, var(--accent)); transform: scale(1.15); }
+.tab.active .t-role { color: color-mix(in srgb, var(--pip, var(--accent)) 70%, var(--muted)); }
+
+.tab.home .pip { background: var(--accent); }
+
+/* ---------- Страница ---------- */
+.view {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 56px) 0;
+}
+
+.view.enter { animation: pageIn .5s var(--ease) both; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* ---------- Первый блок анкеты ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(26px, 4vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 80%, transparent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 4px color-mix(in srgb, var(--accent) 40%, transparent); } }
+
+h1 {
+  font: var(--hw) clamp(44px, 8vw, 96px)/0.94 var(--head);
+  letter-spacing: var(--hls);
+  text-transform: var(--htr);
+  text-wrap: balance;
+}
+
+h1 .mark {
+  display: inline-block;
+  margin-left: 12px;
+  width: clamp(9px, 1.2vw, 14px);
+  height: clamp(9px, 1.2vw, 14px);
+  background: var(--accent);
+  vertical-align: super;
+  transition: background .4s;
+}
+
+.designation {
+  margin-top: 12px;
+  font: 400 clamp(11px, 1.3vw, 12.5px)/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+.quote {
+  max-width: 44ch;
+  margin-top: clamp(16px, 2.2vw, 22px);
+  padding-left: 14px;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  font-size: clamp(14.5px, 1.5vw, 16.5px);
+  line-height: 1.6;
+  color: #c9c9c0;
+  font-style: italic;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: clamp(18px, 2.6vw, 26px);
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * .8);
+  background: var(--panel);
+  font: 400 10.5px/1 var(--mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+
+.facts b { font: 500 13px/1 var(--mono); color: var(--ink); }
+
+/* ---------- Портрет ---------- */
+.portrait { justify-self: end; width: 100%; max-width: 340px; }
+
+.frame {
+  position: relative;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 40%), var(--panel);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .95);
+  overflow: hidden;
+}
+
+.frame img,
+.frame svg { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) * .6); }
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  z-index: 2;
+}
+
+.frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.frame::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+body[data-theme="sayren"] .frame { padding: 14px; }
+body[data-theme="grom"] .frame { border-width: 2px; }
+
+.scan {
+  position: absolute;
+  inset: 8px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20%;
+  height: 20%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 16%, transparent), transparent);
+  animation: scan 6s linear infinite;
+}
+
+@keyframes scan { to { top: 100%; } }
+
+body[data-theme="sayren"] .scan { display: none; }
+
+figcaption.cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font: 400 9.5px/1.5 var(--mono);
+  letter-spacing: .08em;
+  color: var(--faint);
+}
+
+/* ---------- Быстрые ссылки ---------- */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 0 clamp(20px, 3vw, 34px);
+  border-bottom: 1px solid var(--line);
+}
+
+.jump a {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius) * .7);
+  font: 400 10.5px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .2s, border-color .2s, background .2s;
+}
+
+.jump a:hover,
+.jump a.on {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+/* ---------- Секции ---------- */
+.sec {
+  position: relative;
+  padding: clamp(28px, 4vw, 44px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec:last-of-type { border-bottom: 0; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: clamp(16px, 2.4vw, 24px);
+}
+
+.sec-num { font: 500 11px/1 var(--mono); letter-spacing: .12em; color: var(--accent); }
+
+.sec-label {
+  font: 400 9.5px/1 var(--mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.sec-head .rule { flex: 1; height: 1px; background: var(--line); }
+
+h2 {
+  font: var(--hw) clamp(21px, 3vw, 32px)/1.12 var(--head);
+  letter-spacing: var(--hls);
+  text-transform: var(--htr);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+
+h2 em { font-style: normal; color: var(--accent); }
+
+p + p { margin-top: 12px; }
+.sec p { max-width: 66ch; color: #c4c4bb; }
+.sec p b { color: var(--ink); font-weight: 500; }
+
+body[data-theme="null"] .sec p { font-size: 14px; line-height: 1.75; }
+
+/* ---------- Характеристики ---------- */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 1px;
+  margin-top: clamp(18px, 2.6vw, 26px);
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.spec { padding: 13px 15px; background: var(--panel); }
+
+.spec dt {
+  font: 400 9px/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.spec dd { margin-top: 7px; font: 500 14.5px/1.3 var(--body); color: var(--ink); }
+
+.spec dd .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .3);
+  vertical-align: baseline;
+}
+
+/* ---------- Карточки ---------- */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: clamp(18px, 2.6vw, 26px);
+}
+
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  overflow: hidden;
+  transition: border-color .3s, transform .3s var(--ease);
+}
+
+.card:hover { border-color: color-mix(in srgb, var(--accent) 35%, transparent); transform: translateY(-2px); }
+
+.card .tape { height: 6px; background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, #0a0a09 8px 16px); }
+
+.card .card-in { padding: 16px 17px 18px; }
+
+.card h3 {
+  font: var(--hw) 16px/1.25 var(--head);
+  letter-spacing: var(--hls);
+  text-transform: var(--htr);
+  margin-bottom: 7px;
+}
+
+.card p { font-size: 13.5px; color: var(--muted); max-width: none; }
+
+.card .num {
+  font: 400 10px/1 var(--mono);
+  color: var(--accent);
+  letter-spacing: .1em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---------- Чипы ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: clamp(16px, 2.4vw, 24px); list-style: none; }
+
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  font-size: 13px;
+  color: #d5d5cc;
+}
+
+.chips li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .8;
+}
+
+/* ---------- Таблица ---------- */
+.data { width: 100%; margin-top: clamp(16px, 2.4vw, 24px); border-collapse: collapse; font-size: 14px; }
+.data tr { border-bottom: 1px dashed rgba(255, 255, 255, .08); }
+.data tr:last-child { border-bottom: 0; }
+
+.data th {
+  width: 42%;
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  font: 400 9.5px/1.4 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  vertical-align: middle;
+}
+
+.data td { padding: 10px 0; color: var(--ink); }
+
+/* ---------- Связи ---------- */
+.links { display: grid; gap: 8px; margin-top: clamp(16px, 2.4vw, 22px); }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  transition: border-color .25s, background .25s, transform .3s var(--ease);
+}
+
+.link:hover {
+  border-color: color-mix(in srgb, var(--pip, var(--accent)) 45%, transparent);
+  background: color-mix(in srgb, var(--pip, var(--accent)) 7%, var(--panel));
+  transform: translateX(3px);
+}
+
+.link .pip { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pip, var(--accent)); }
+
+.link b { font-weight: 500; font-size: 14.5px; }
+.link span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.link .arrow { margin-left: auto; color: var(--faint); font-size: 13px; transition: transform .3s var(--ease), color .25s; }
+.link:hover .arrow { color: var(--pip, var(--accent)); transform: translateX(3px); }
+
+/* ---------- Подвал ---------- */
+.foot {
+  margin-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 34px;
+  font: 400 9.5px/1.6 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.foot-in a { color: var(--muted); }
+.foot-in a:hover { color: var(--accent); }
+
+/* ---------- Появление ---------- */
+.reveal { opacity: 0; transform: translateY(14px); }
+.reveal.in { animation: rise .6s var(--ease) both; animation-delay: calc(var(--d, 0) * 70ms); }
+
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 900px) {
+  .shell { flex-direction: column; }
+
+  .side {
+    position: sticky;
+    top: 57px;
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    scrollbar-width: none;
+  }
+
+  .side::-webkit-scrollbar { display: none; }
+  .side-title, .side-group { display: none; }
+
+  .tab {
+    flex: none;
+    margin: 0;
+    padding: 7px 12px;
+    white-space: nowrap;
+    font-size: 12.5px;
+  }
+
+  .tab .t-role { display: none; }
+
+  .view { padding: 22px 16px 0; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .portrait { justify-self: start; max-width: 280px; }
+
+  .sec-head .rule { display: none; }
+  h1 { font-size: clamp(40px, 13vw, 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Эмблема на главной ---------- */
+.portrait.emblem { max-width: 300px; justify-self: center; }
+.portrait.emblem svg { width: 100%; height: auto; }
+
+/* ---------- Карточки отделов ---------- */
+a.card { display: block; color: var(--ink); }
+a.card:hover { color: var(--ink); }
+
+.dept-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font: 400 9.5px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dept-head .pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pip, var(--accent));
+  box-shadow: 0 0 8px var(--pip, var(--accent));
+}
+
+/* ---------- Хронология ---------- */
+.timeline { list-style: none; margin-top: 10px; position: relative; }
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 61px;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+  opacity: .3;
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 22px;
+  padding: 9px 0;
+  position: relative;
+}
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: 58px;
+  top: 18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.tl-year { font: 500 12px/1.7 var(--mono); letter-spacing: .06em; color: var(--accent); }
+.tl-text { color: #c4c4bb; max-width: 62ch; }
+
+/* ---------- Регламент ---------- */
+.rules { list-style: none; display: grid; gap: 8px; margin-top: 8px; }
+
+.rule {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: #c9c9c0;
+  transition: border-color .25s, background .25s, transform .3s var(--ease);
+}
+
+.rule:hover {
+  background: color-mix(in srgb, var(--accent) 6%, var(--panel));
+  transform: translateX(3px);
+}
+
+.rule-n { font: 500 11px/1.6 var(--mono); letter-spacing: .1em; color: var(--accent); }
+
+/* ---------- Каталог ---------- */
+.goods { list-style: none; margin-top: 10px; display: grid; gap: 7px; }
+
+.goods li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.goods li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  opacity: .75;
+}
+
+@media (max-width: 900px) {
+  .timeline::before { left: 51px; }
+  .tl-item { grid-template-columns: 52px 1fr; gap: 14px; }
+  .tl-item::before { left: 48px; }
+  .portrait.emblem { max-width: 220px; justify-self: start; }
+}
+
+</style>
+</head>
+<body data-theme="ori">
+<div class="hazard"></div>
+
+<header class="bar">
+  <a class="back" href="../" aria-label="Все вики" title="Все вики">&#8592;</a>
+  <span class="brand"><i class="dotmark"></i>PR Industry</span>
+  <span class="code" id="code">архив</span>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <div class="side-title">внутренний архив</div>
+    <nav id="tabs"></nav>
+  </aside>
+
+  <main class="view" id="view"></main>
+</div>
+
+<script>
+/* =====================================================
+   ДАННЫЕ. Чтобы добавить сотрудника — скопируй блок
+   в CREW и поменяй поля. Всё остальное подхватится.
+   ===================================================== */
+
+const CREW = [
+  {
+    id: "ori",
+    name: "Ори",
+    full: "Протоген [pr-678-98-Tps]",
+    code: "PR-678-98-TPS",
+    role: "главный инженер",
+    dept: "Руководство",
+    group: "Руководство",
+    accent: "#ffe600",
+    theme: "ori",
+    photo: "img/ori.png",
+    quote: "«Оружие и тостеры делает одно и то же оборудование. Разница только в допусках».",
+    facts: [["119", "лет"], ["180", "см"], ["4", "руки"], ["4", "уха"]],
+    look: [
+      "Ори — жёлтый протоген. Основной цвет шерсти тёмно-серый, почти чёрный; на нём резко выделяются жёлтый визор, длинная жёлтая чёлка, свисающая прямо на него, и четыре уха, торчащих в разные стороны. Рук тоже четыре — и это первое, что замечают при встрече.",
+      "Одевается одинаково почти всегда: жёлтая оверсайз-толстовка, чёрные штаны, белые кроссовки. Никакой инженерной униформы — только личный вкус."
+    ],
+    specs: [
+      ["шерсть", "тёмно-серая"], ["визор", "жёлтый"], ["уши", "4"], ["руки", "4"],
+      ["верх", "жёлтая толстовка оверсайз"], ["низ", "чёрные штаны"],
+      ["обувь", "белые кроссовки"], ["чёлка", "жёлтая, падает на визор"]
+    ],
+    traits: ["добрый", "спокойный", "умный", "оптимист", "жизнерадостный", "рассудительный", "скрывает эмоции", "по-подростковому живой"],
+    person: [
+      "Добрый, спокойный, умный. Рассудительный: сначала считает, потом говорит. Оптимист и жизнерадостный — но настоящие чувства и эмоции показывает редко и только по собственному выбору: за спокойным визором не всегда видно, что там на самом деле.",
+      "Несмотря на 119 лет, держится по-подростковому: увлекается, спорит, рисует. Кофе пьёт чаще, чем следовало бы инженеру такого уровня."
+    ],
+    service: [
+      ["должность", "главный инженер"], ["отдел", "руководство"], ["в компании", "50 лет"],
+      ["допуск", "высший"], ["кабинет", "цех №1, второй этаж"], ["статус", "активен"]
+    ],
+    relations: [
+      { id: "kira", text: "Спорит с ней о приоритетах цехов и всё равно подписывает её чертежи" },
+      { id: "null", text: "Его стажёр. Один раз сломал прототип, теперь чинит вместе с ним" },
+      { id: "sayren", text: "Друзья: он пьёт кофе, она чай, спорят о вкусах и не ссорятся" }
+    ]
+  },
+
+  {
+    id: "kira",
+    name: "Кира Вольт",
+    full: "Кира Вольт",
+    code: "PR-441-12-KVL",
+    role: "ведущий инженер оружейного цеха",
+    dept: "Оружейный цех",
+    group: "Производство",
+    accent: "#ff3b47",
+    theme: "kira",
+    avatar: { earLen: 74, earW: 17, stripes: 4, eye: "slit", fur: "#2a2226", headW: 62, crack: true },
+    quote: "«Если это некрасиво — значит, это не работает. Проверено».",
+    facts: [["64", "года"], ["172", "см"], ["31", "год в цеху"], ["12", "отвёрток"]],
+    look: [
+      "Невысокая, плотно сбитая, с короткой жёсткой шерстью цвета мокрого асфальта. Визор алый, с трещиной от левого глаза к нижней кромке — след от испытания, о котором в отчёте написано «штатно».",
+      "Носит бордовый рабочий халат поверх серой толстовки, тяжёлые ботинки и кожаные перчатки, которые не снимает даже на совещаниях. На лбу — окуляр, поднятый, как забрало."
+    ],
+    specs: [
+      ["шерсть", "тёмно-серая, с подпалинами"], ["визор", "алый, с трещиной"], ["руки", "2"],
+      ["верх", "бордовый рабочий халат"], ["обувь", "тяжёлые ботинки"], ["перчатки", "кожаные, не снимает"],
+      ["аксессуар", "окуляр на лбу"], ["запах", "сварка и холодный металл"]
+    ],
+    traits: ["резкая", "перфекционистка", "вспыльчивая", "справедливая", "азартная", "не терпит халтуры", "уважает тех, кто спорит"],
+    person: [
+      "Кира проектирует то, что нельзя показывать в рекламе бытовой техники, и относится к этому как к ремеслу, а не как к работе. Черновик для неё — оскорбление: она сразу варит металл.",
+      "Вспыхивает за секунду, остывает за минуту и никогда не злится на человека дольше, чем на его ошибку. Единственное, чего не прощает, — «примерно» и «на глаз»."
+    ],
+    service: [
+      ["должность", "ведущий инженер"], ["отдел", "оружейный цех"], ["в компании", "31 год"],
+      ["допуск", "первый"], ["кабинет", "цех №3, у печи"], ["статус", "активна"]
+    ],
+    relations: [
+      { id: "ori", text: "Уважает, но спорит с ним громче всех — и он это ценит" },
+      { id: "sayren", text: "Хронический спор о бюджете: оружие против тостеров" },
+      { id: "grom", text: "Взаимное уважение двух людей, которые видели один и тот же цех" },
+      { id: "null", text: "Не подпускает его ближе трёх метров к своим станкам" }
+    ]
+  },
+  {
+    id: "sayren",
+    name: "Сайрен Ло",
+    full: "Сайрен Ло",
+    code: "PR-903-55-SYR",
+    role: "руководитель бытового дивизиона",
+    dept: "Бытовой дивизион",
+    group: "Производство",
+    accent: "#7aa2ff",
+    theme: "sayren",
+    avatar: { earLen: 56, earW: 13, stripes: 2, eye: "round", fur: "#cfc8b8", headW: 58 },
+    quote: "«Смерть и тост одинаково требуют точной температуры».",
+    facts: [["38", "лет"], ["165", "см"], ["12", "лет в компании"], ["0", "шрамов"]],
+    look: [
+      "Светлая, почти белая шерсть, аккуратно уложенная. Визор синий, чистый, без единой царапины — единственный в компании, кто действительно протирает его дважды в день.",
+      "Длинный серый кардиган, мягкие туфли, тонкие очки поверх визора — для чтения, а не для зрения. На столе всегда чашка, подставка под неё и салфетка, сложенная втрое."
+    ],
+    specs: [
+      ["шерсть", "светлая, почти белая"], ["визор", "синий, без царапин"], ["руки", "2"],
+      ["верх", "серый кардиган"], ["обувь", "мягкие туфли"], ["аксессуар", "очки для чтения"],
+      ["кабинет", "витрина цеха №5"], ["порядок", "образцовый"]
+    ],
+    traits: ["тихая", "вежливая", "эстет", "педантичная", "упрямая в мелочах", "не выносит беспорядка", "внимательная"],
+    person: [
+      "Тихая, вежливая, безупречно воспитанная — и при этом самая упрямая в компании. Спорить с ней бесполезно: она не повышает голос, а достаёт папку с расчётами.",
+      "Считает, что бытовой дивизион — не прикрытие, а главное подразделение: «оружие нужно один раз, а чайник — каждый день». Кира считает иначе, и этот спор длится уже восемь лет."
+    ],
+    service: [
+      ["должность", "руководитель дивизиона"], ["отдел", "бытовые приборы"], ["в компании", "12 лет"],
+      ["допуск", "второй"], ["кабинет", "цех №5, витринный зал"], ["статус", "активна"]
+    ],
+    relations: [
+      { id: "ori", text: "Друзья: он пьёт кофе, она чай, и оба считают это принципиальным" },
+      { id: "kira", text: "Восемь лет спора о бюджете, который так и не закончился" },
+      { id: "null", text: "Жалеет его и тайно подкармливает печеньем из ящика" }
+    ]
+  },
+
+  {
+    id: "grom",
+    name: "Гром",
+    full: "Гром",
+    code: "PR-002-77-GRM",
+    role: "начальник службы безопасности",
+    dept: "Служба безопасности",
+    group: "Службы",
+    accent: "#ff9f2e",
+    theme: "grom",
+    avatar: { earLen: 46, earW: 20, stripes: 1, eye: "slit", fur: "#3a3028", headW: 70, scar: true },
+    quote: "«Не беги. Всё равно догоню».",
+    facts: [["210", "лет"], ["214", "см"], ["44", "года в компании"], ["2", "слова в среднем"]],
+    look: [
+      "Огромный. Когда он входит в цех, станки не замолкают — просто становится тише. Шерсть бурая, короткая, с проседью на плечах; янтарный визор пересекает один длинный шрам.",
+      "Бронежилет поверх рабочей формы, перчатки без пальцев, ботинки на толстой подошве. Говорит короткими фразами и почти никогда не повышает голос — не требуется."
+    ],
+    specs: [
+      ["шерсть", "бурая, с проседью"], ["визор", "янтарный, со шрамом"], ["руки", "2"],
+      ["верх", "бронежилет поверх формы"], ["обувь", "ботинки на толстой подошве"], ["рост", "214 см"],
+      ["голос", "низкий, ровный"], ["привычка", "стоит у лифтов"]
+    ],
+    traits: ["немногословный", "спокойный", "пугающий", "точный", "справедливый", "помнит всех", "не повышает голос"],
+    person: [
+      "Про него в компании ходит три легенды, и все три — правда, просто скучнее, чем звучат. Он действительно один раз остановил цех одним словом и действительно помнит имя каждого, кто здесь работал за сорок четыре года.",
+      "Никогда не угрожает: если он сказал, что чего-то делать нельзя, значит, это уже проверено на ком-то другом. Кира — единственная, с кем он разговаривает дольше минуты."
+    ],
+    service: [
+      ["должность", "начальник службы"], ["отдел", "безопасность"], ["в компании", "44 года"],
+      ["допуск", "первый"], ["кабинет", "пост у лифтов, первый этаж"], ["статус", "активен"]
+    ],
+    relations: [
+      { id: "ori", text: "Уважает без лишних слов — в его случае это высшая оценка" },
+      { id: "kira", text: "Единственный, с кем она говорит спокойно" },
+      { id: "null", text: "Следит за ним. Тихо, издалека и очень внимательно" }
+    ]
+  },
+
+  {
+    id: "null",
+    name: "Ноль",
+    full: "Ноль",
+    code: "PR-117-03-NUL",
+    role: "системный оператор, стажёр",
+    dept: "Системный отдел",
+    group: "Службы",
+    accent: "#7dff9b",
+    theme: "null",
+    avatar: { earLen: 60, earW: 15, stripes: 3, eye: "wide", fur: "#20282a", headW: 56, antenna: true },
+    quote: "«Я не сломал. Я проверил, как оно ломается».",
+    facts: [["22", "года"], ["149", "см"], ["5", "месяцев стажа"], ["1", "испытательный срок"]],
+    look: [
+      "Маленький, быстрый и слишком громкий для подвала, в котором работает. Шерсть тёмная с зеленоватым отливом, визор ярко-зелёный и весь в наклейках — их уже больше, чем свободного места.",
+      "Огромный капюшон, который он натягивает до ушей, когда врёт, и моток проводов на поясе. Один провод всегда торчит наружу: «это не мусор, это резерв»."
+    ],
+    specs: [
+      ["шерсть", "тёмная, с зелёным отливом"], ["визор", "зелёный, в наклейках"], ["руки", "2"],
+      ["верх", "худи с огромным капюшоном"], ["аксессуар", "моток проводов на поясе"],
+      ["кабинет", "серверная, подвал"], ["рабочее место", "три монитора и один сломанный"]
+    ],
+    traits: ["любопытный", "быстрый", "болтливый", "неунывающий", "всё разбирает", "гений в частностях", "ужасный в общем"],
+    person: [
+      "Пришёл в компанию пять месяцев назад и уже успел сломать два прототипа, один лифт и систему полива на крыше. Каждый раз объясняет, что «так и было задумано», и каждый раз оказывается почти прав.",
+      "Думает быстрее, чем говорит, и говорит быстрее, чем слушает. Ори называет его «мой самый дорогой ремонт» и всё равно оставляет ключи от серверной у него."
+    ],
+    service: [
+      ["должность", "системный оператор (стажёр)"], ["отдел", "системы"], ["в компании", "5 месяцев"],
+      ["допуск", "четвёртый, временный"], ["кабинет", "серверная, подвал"], ["статус", "испытательный срок"]
+    ],
+    relations: [
+      { id: "ori", text: "Наставник, который до сих пор не отобрал у него доступ" },
+      { id: "kira", text: "Боится её больше, чем проверки и увольнения вместе" },
+      { id: "grom", text: "Прячется, когда слышит шаги у лифта" }
+    ]
+  }
+];
+
+/* =====================================================
+   ЛОР КОМПАНИИ — вкладка «PR Industry»
+   ===================================================== */
+
+const LORE = {
+  eyebrow: "корпорация · архив",
+  title: "PR Industry",
+  designation: "противоположная реальность · с 1893 года",
+  lead: "Компания, которая делает оружие массового поражения и бытовые приборы — на одном оборудовании, одними и теми же руками. Ниже — то, что разрешено знать внутри корпорации.",
+  facts: [["5", "отделов"], ["1 200", "сотрудников"], ["2", "профиля"], ["1893", "год основания"]],
+  intro: [
+    "PR Industry — корпорация в противоположной реальности, населённой антропоморфными существами. Формально у неё два профиля: оружие массового поражения и бытовые приборы. Неформально — один: инженерия. Всё остальное это вопрос допусков, упаковки и того, кому можно продавать.",
+    "Штат — около тысячи двухсот сотрудников, из них в этом архиве пятеро. Остальные либо не любят фотографироваться, либо работают в цехе №3, про который в регламенте есть отдельный пункт."
+  ],
+  world: [
+    "Мир, в котором работает компания, — противоположная реальность. Людей здесь нет: вместо них антропоморфные существа, протогены, синтетики и те, для кого в документах оставлена графа «прочее».",
+    "Города, техника, корпорации устроены привычно. Отличается только то, кто всем этим пользуется — и то, что местные инженеры считают нормальным."
+  ],
+  departments: [
+    { id: "ori", name: "Руководство", head: "Ори", count: "12 человек", text: "Стратегия, допуски, подписи под тем, что нельзя отозвать." },
+    { id: "kira", name: "Оружейный цех", head: "Кира Вольт", count: "34 человека", text: "Основной профиль. Печи, испытания, трещины на визорах." },
+    { id: "sayren", name: "Бытовой дивизион", head: "Сайрен Ло", count: "210 человек", text: "Вторая половина каталога и, по мнению Сайрен, главная." },
+    { id: "grom", name: "Служба безопасности", head: "Гром", count: "46 человек", text: "Лифты, пропуска, тишина в цехе №3." },
+    { id: "null", name: "Системный отдел", head: "Ноль", count: "9 человек", text: "Серверная в подвале и всё, что мигает зелёным." }
+  ],
+  timeline: [
+    ["1893", "Мастерская по ремонту бытовой техники. Три человека, один подвал, ни одного патента."],
+    ["1944", "Первый военный заказ. Выяснилось, что корпус тостера и корпус мины взаимозаменяемы — это и стало бизнес-моделью."],
+    ["1971", "Открыт оружейный цех. Бытовой дивизион оставлен «для прикрытия» и с тех пор только вырос."],
+    ["1976", "Главным инженером становится Ори. Действующий по сей день."],
+    ["2013", "Инцидент в цехе №3. В отчёте написано «плановые учения». Цех после этого перестроили."],
+    ["2026", "Наши дни. 1 200 сотрудников, два профиля, один регламент."]
+  ],
+  rules: [
+    "Не запускать оружие на территории бытового дивизиона. Никогда. Даже если «почти получилось».",
+    "Всё, что производит компания, патентуется дважды: как прибор и как средство.",
+    "Инженер имеет право не объяснять, зачем ему четвёртая рука.",
+    "Если прототип заработал с первого раза — его разбирают и проверяют ещё раз.",
+    "Всё, что сказано в цехе №3, остаётся в цехе №3."
+  ],
+  weapons: [
+    "«Гроза-7» — аэрозольный распылитель с расширенным радиусом действия",
+    "«Тихий чайник» — термобарический заряд в корпусе бытового прибора",
+    "«Печь-2» — стационарная установка, назначение в патенте не указано"
+  ],
+  homewares: [
+    "чайник «Комфорт» — 1,7 литра, нержавеющая сталь",
+    "тостер «Уют» — на четыре ломтика, с отсеком, о котором не пишут в инструкции",
+    "пылесос «Вихрь» — 1 800 Вт, работает тише, чем следовало бы"
+  ]
+};
+
+/* =====================================================
+   АВАТАРЫ (SVG) — для тех, у кого нет фото
+   ===================================================== */
+
+function avatarSVG(c) {
+  const a = c.avatar || {};
+  const ac = c.accent;
+  const id = c.id;
+  const fur = a.fur || "#1c1d22";
+  const earLen = a.earLen ?? 66;
+  const earW = a.earW ?? 16;
+  const stripes = a.stripes ?? 3;
+  const eye = a.eye || "slit";
+  const headW = a.headW ?? 62;
+  const visorX = a.wide ? 96 : 102;
+  const visorW = a.wide ? 128 : 116;
+
+  const stripeEls = Array.from({ length: stripes }, (_, i) => {
+    const t = 0.34 + i * 0.17;
+    const y = -earLen * t;
+    const w = Math.max(5, earW * t * 0.85);
+    return `<path d="M${-w} ${y} L${w} ${y}" stroke="${ac}" stroke-width="3" stroke-opacity=".5" stroke-linecap="round"/>`;
+  }).join("");
+
+  const ear = (x, rot) => `
+    <g transform="translate(${x} 118) rotate(${rot})">
+      <polygon points="${-earW},10 0,${-earLen} ${earW},10" fill="${fur}"
+        stroke="${ac}" stroke-opacity=".32" stroke-width="1.5" stroke-linejoin="round"/>
+      ${stripeEls}
+    </g>`;
+
+  const eyeShapes = {
+    slit: `<path d="M124 167h20M176 167h20" stroke="${ac}" stroke-width="11" stroke-linecap="round"/>`,
+    round: `<circle cx="134" cy="167" r="8.5" fill="${ac}"/><circle cx="186" cy="167" r="8.5" fill="${ac}"/>`,
+    wide: `<rect x="120" y="158" width="28" height="18" rx="9" fill="${ac}"/><rect x="172" y="158" width="28" height="18" rx="9" fill="${ac}"/>`
+  };
+
+  const extras = [
+    a.crack ? `<path d="M118 140l14 22-6 18" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" fill="none"/>` : "",
+    a.scar ? `<path d="M160 132v72" stroke="#000000" stroke-opacity=".45" stroke-width="4"/>` : "",
+    a.antenna ? `<path d="M160 76V42" stroke="${ac}" stroke-width="2" stroke-opacity=".7"/><circle cx="160" cy="38" r="4" fill="${ac}"/>` : ""
+  ].join("");
+
+  return `<svg viewBox="0 0 320 380" role="img" aria-label="Портрет: ${c.name}">
+  <defs>
+    <radialGradient id="g${id}" cx="50%" cy="34%" r="62%">
+      <stop offset="0" stop-color="${ac}" stop-opacity=".3"/>
+      <stop offset="1" stop-color="${ac}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${fur}"/>
+      <stop offset="1" stop-color="#0b0b0d"/>
+    </linearGradient>
+    <filter id="bl${id}" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="320" height="380" fill="#0a0a0c"/>
+  <rect width="320" height="380" fill="url(#g${id})"/>
+
+  <g stroke="rgba(255,255,255,.035)" stroke-width="1">
+    <path d="M0 60h320M0 120h320M0 180h320M0 240h320M0 300h320"/>
+    <path d="M60 0v380M120 0v380M180 0v380M240 0v380"/>
+  </g>
+
+  <ellipse cx="160" cy="168" rx="${headW + 26}" ry="${headW + 20}" fill="${ac}" opacity=".7" filter="url(#bl${id})"/>
+
+  <path d="M24 380c12-82 68-112 136-112s124 30 136 112z" fill="#121216" stroke="rgba(255,255,255,.06)"/>
+
+  ${ear(160 - headW + 12, -17)}
+  ${ear(160 + headW - 12, 17)}
+
+  <ellipse cx="160" cy="150" rx="${headW}" ry="76" fill="url(#f${id})"/>
+  ${extras}
+  <rect x="${visorX}" y="132" width="${visorW}" height="70" rx="${a.rect ? 6 : 24}"
+    fill="#07080a" stroke="${ac}" stroke-width="2.5"/>
+  <rect x="${visorX}" y="132" width="${visorW}" height="70" rx="${a.rect ? 6 : 24}"
+    fill="${ac}" opacity=".06"/>
+  ${eyeShapes[eye] || eyeShapes.slit}
+</svg>`;
+}
+
+/* =====================================================
+   СБОРКА СТРАНИЦ
+   ===================================================== */
+
+const view = document.getElementById("view");
+const tabsEl = document.getElementById("tabs");
+const codeEl = document.getElementById("code");
+
+const secHead = (n, label) =>
+  `<div class="sec-head"><span class="sec-num">${n}</span><span class="sec-label">${label}</span><span class="rule"></span></div>`;
+
+function profileHTML(c) {
+  const facts = c.facts.map(([v, l]) => `<li><b>${v}</b> ${l}</li>`).join("");
+  const specs = c.specs.map(([k, v]) => `<div class="spec"><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  const chips = c.traits.map(t => `<li>${t}</li>`).join("");
+  const rows = c.service.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  const links = c.relations.map(r => {
+    const other = CREW.find(x => x.id === r.id);
+    return `<a class="link" href="#/${r.id}" style="--pip:${other.accent}">
+        <i class="pip"></i>
+        <span><b>${other.name}</b><span>${r.text}</span></span>
+        <span class="arrow">&#8594;</span>
+      </a>`;
+  }).join("");
+
+  const media = c.photo
+    ? `<img src="${c.photo}" alt="${c.name}">`
+    : avatarSVG(c);
+
+  return `
+  <section class="hero">
+    <div>
+      <p class="eyebrow">${c.role}</p>
+      <h1>${c.name}<span class="mark"></span></h1>
+      <p class="designation">${c.full} · ${c.code}</p>
+      <p class="quote">${c.quote}</p>
+      <ul class="facts">${facts}</ul>
+    </div>
+    <figure class="portrait">
+      <div class="frame"><div class="scan"></div>${media}</div>
+      <figcaption class="cap"><span>дело ${c.code}</span><span>${c.dept}</span></figcaption>
+    </figure>
+  </section>
+
+  <nav class="jump" data-jump>
+    <a data-go="look">01 внешность</a>
+    <a data-go="person">02 характер</a>
+    <a data-go="service">03 служба</a>
+    <a data-go="links">04 связи</a>
+  </nav>
+
+  <section class="sec reveal" id="sec-look">
+    ${secHead("01", "внешность")}
+    <h2>Как <em>выглядит</em></h2>
+    ${c.look.map(p => `<p>${p}</p>`).join("")}
+    <dl class="specs">${specs}</dl>
+  </section>
+
+  <section class="sec reveal" id="sec-person">
+    ${secHead("02", "характер")}
+    <h2>Что <em>внутри</em></h2>
+    ${c.person.map(p => `<p>${p}</p>`).join("")}
+    <ul class="chips">${chips}</ul>
+  </section>
+
+  <section class="sec reveal" id="sec-service">
+    ${secHead("03", "служба")}
+    <h2>Служебные <em>данные</em></h2>
+    <table class="data"><tbody>${rows}</tbody></table>
+  </section>
+
+  <section class="sec reveal" id="sec-links">
+    ${secHead("04", "связи")}
+    <h2>С кем <em>работает</em></h2>
+    <div class="links">${links}</div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span>PR Industry · личное дело ${c.code}</span>
+      <a href="#/lore">весь архив &#8592;</a>
+    </div>
+  </footer>`;
+}
+
+function emblemSVG() {
+  const a = "#ffe600";
+  return `<svg viewBox="0 0 320 320" role="img" aria-label="Эмблема PR Industry">
+    <circle cx="160" cy="160" r="152" fill="none" stroke="rgba(255,255,255,.07)"/>
+    <circle cx="160" cy="160" r="140" fill="none" stroke="${a}" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="3 11"/>
+    <circle cx="160" cy="160" r="104" fill="${a}" opacity=".045"/>
+    <rect x="92" y="138" width="136" height="64" rx="30" fill="#07080a" stroke="${a}" stroke-width="3"/>
+    <path d="M120 170h24M176 170h24" stroke="${a}" stroke-width="10" stroke-linecap="round"/>
+    <path d="M160 34v18M160 268v18M34 160h18M268 160h18" stroke="${a}" stroke-opacity=".45" stroke-width="2"/>
+    <text x="160" y="252" text-anchor="middle" fill="${a}" fill-opacity=".5"
+      font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="5">PR INDUSTRY</text>
+  </svg>`;
+}
+
+function loreHTML() {
+  const facts = LORE.facts.map(([v, l]) => `<li><b>${v}</b> ${l}</li>`).join("");
+  const depts = LORE.departments.map((d, i) => {
+    const c = CREW.find(x => x.id === d.id);
+    return `<a class="card dept" href="#/${d.id}" style="--pip:${c.accent}; --d:${i}">
+        <div class="tape"></div>
+        <div class="card-in">
+          <span class="num">${String(i + 1).padStart(2, "0")} · ${d.count}</span>
+          <h3>${d.name}</h3>
+          <p>${d.text}</p>
+          <span class="dept-head"><i class="pip"></i>${d.head}</span>
+        </div>
+      </a>`;
+  }).join("");
+
+  const timeline = LORE.timeline.map(([y, t]) =>
+    `<li class="tl-item"><span class="tl-year">${y}</span><span class="tl-text">${t}</span></li>`).join("");
+
+  const rules = LORE.rules.map((r, i) =>
+    `<li class="rule"><span class="rule-n">${String(i + 1).padStart(2, "0")}</span><span>${r}</span></li>`).join("");
+
+  return `
+  <section class="hero">
+    <div>
+      <p class="eyebrow">${LORE.eyebrow}</p>
+      <h1>PR Industry<span class="mark"></span></h1>
+      <p class="designation">${LORE.designation}</p>
+      <p class="quote">${LORE.lead}</p>
+      <ul class="facts">${facts}</ul>
+    </div>
+    <figure class="portrait emblem">${emblemSVG()}</figure>
+  </section>
+
+  <nav class="jump" data-jump>
+    <a data-go="about">01 о компании</a>
+    <a data-go="world">02 мир</a>
+    <a data-go="struct">03 структура</a>
+    <a data-go="history">04 история</a>
+    <a data-go="rules">05 регламент</a>
+    <a data-go="goods">06 продукция</a>
+  </nav>
+
+  <section class="sec reveal" id="sec-about">
+    ${secHead("01", "о компании")}
+    <h2>Два профиля, <em>одна инженерия</em></h2>
+    ${LORE.intro.map(p => `<p>${p}</p>`).join("")}
+  </section>
+
+  <section class="sec reveal" id="sec-world">
+    ${secHead("02", "мир")}
+    <h2>Противоположная <em>реальность</em></h2>
+    ${LORE.world.map(p => `<p>${p}</p>`).join("")}
+  </section>
+
+  <section class="sec reveal" id="sec-struct">
+    ${secHead("03", "структура")}
+    <h2>Пять <em>отделов</em></h2>
+    <div class="duo depts">${depts}</div>
+  </section>
+
+  <section class="sec reveal" id="sec-history">
+    ${secHead("04", "история")}
+    <h2>Хронология <em>корпорации</em></h2>
+    <ol class="timeline">${timeline}</ol>
+  </section>
+
+  <section class="sec reveal" id="sec-rules">
+    ${secHead("05", "регламент")}
+    <h2>Пять правил, <em>которые не обсуждаются</em></h2>
+    <ol class="rules">${rules}</ol>
+  </section>
+
+  <section class="sec reveal" id="sec-goods">
+    ${secHead("06", "продукция")}
+    <h2>Каталог: <em>обе половины</em></h2>
+    <div class="duo">
+      <article class="card">
+        <div class="tape"></div>
+        <div class="card-in">
+          <span class="num">профиль A</span>
+          <h3>Оружие массового поражения</h3>
+          <ul class="goods">${LORE.weapons.map(w => `<li>${w}</li>`).join("")}</ul>
+        </div>
+      </article>
+      <article class="card">
+        <div class="tape"></div>
+        <div class="card-in">
+          <span class="num">профиль B</span>
+          <h3>Бытовые приборы</h3>
+          <ul class="goods">${LORE.homewares.map(w => `<li>${w}</li>`).join("")}</ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <span>PR Industry · внутренний архив · wiki.f-arts.net</span>
+      <a href="../">все вики &#8592;</a>
+    </div>
+  </footer>`;
+}
+
+/* =====================================================
+   РОУТЕР И ВКЛАДКИ
+   ===================================================== */
+
+function buildTabs() {
+  const groups = {};
+  CREW.forEach(c => (groups[c.group] ??= []).push(c));
+
+  tabsEl.innerHTML =
+    `<a class="tab home" data-id="lore"><i class="pip"></i>
+       <span><span class="t-name">PR Industry</span><span class="t-role">лор компании</span></span>
+     </a>` +
+    Object.entries(groups).map(([g, list]) =>
+      `<div class="side-group">${g}</div>` +
+      list.map(c =>
+        `<a class="tab" data-id="${c.id}" style="--pip:${c.accent}"><i class="pip"></i>
+           <span><span class="t-name">${c.name}</span><span class="t-role">${c.role}</span></span>
+         </a>`
+      ).join("")
+    ).join("");
+}
+
+let observer = null;
+
+function revealAll() {
+  observer?.disconnect();
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); observer.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+}
+
+function setActiveTab(id) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.id === id));
+}
+
+function route() {
+  const id = location.hash.replace(/^#\/?/, "") || "lore";
+  const person = CREW.find(c => c.id === id);
+
+  if (person) {
+    document.body.dataset.theme = person.theme;
+    document.title = person.name + " — " + person.role + " · PR Industry";
+    codeEl.textContent = person.code;
+    document.documentElement.style.setProperty("--accent", person.accent);
+    view.innerHTML = profileHTML(person);
+    setActiveTab(person.id);
+  } else {
+    document.body.dataset.theme = "ori";
+    document.title = "PR Industry — внутренний архив";
+    codeEl.textContent = "PR-IND · архив";
+    document.documentElement.style.setProperty("--accent", "#ffe600");
+    view.innerHTML = loreHTML();
+    setActiveTab("lore");
+  }
+
+  view.classList.remove("enter");
+  void view.offsetWidth;
+  view.classList.add("enter");
+
+  revealAll();
+  window.scrollTo({ top: 0, behavior: "instant" in document.documentElement.style ? "instant" : "auto" });
+}
+
+/* клики по вкладкам */
+tabsEl.addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (!tab) return;
+  e.preventDefault();
+  if (location.hash === "#/" + tab.dataset.id) return;
+  location.hash = "#/" + tab.dataset.id;
+});
+
+/* кнопки «01 внешность» — прокрутка внутри страницы */
+view.addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  if (!go) return;
+  e.preventDefault();
+  const target = document.getElementById("sec-" + go.dataset.go);
+  if (!target) return;
+  const top = target.getBoundingClientRect().top + window.scrollY - 72;
+  window.scrollTo({ top, behavior: "smooth" });
+  document.querySelectorAll("[data-go]").forEach(a => a.classList.toggle("on", a === go));
+});
+
+buildTabs();
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
