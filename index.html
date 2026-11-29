@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<title>wiki — выбери раздел</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   СТАРТОВАЯ СТРАНИЦА — отдельный стиль, не как у вики.
+   Минимум цвета, тонкие линии, острые углы, один акцент.
+   ===================================================== */
+:root {
+  --bg: #0a0a0b;
+  --ink: #ececea;
+  --muted: #74747c;
+  --faint: #46464e;
+  --line: rgba(255, 255, 255, .11);
+  --accent: #c9f24d;
+
+  --sans: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 6vw, 64px) clamp(16px, 5vw, 32px);
+  background:
+    radial-gradient(120% 75% at 50% -12%, #17171b 0%, transparent 62%),
+    var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Рамка страницы ---------- */
+.shell {
+  width: min(768px, 100%);
+  animation: fade .7s var(--ease) both;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 2px;
+  font: 400 10px/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta.top { border-bottom: 1px solid var(--line); }
+.meta.bottom { border-top: 1px solid var(--line); }
+
+.meta .mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  letter-spacing: .14em;
+}
+
+.meta .mark i {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  animation: blink 4s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: .25; }
+}
+
+/* ---------- Три квадратика ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .022), transparent 55%);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    background .35s var(--ease),
+    border-color .35s var(--ease),
+    color .35s var(--ease),
+    transform .35s var(--ease);
+  animation: tileIn .55s var(--ease) both;
+  animation-delay: calc(.06s + var(--i) * .07s);
+}
+
+@keyframes tileIn {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* верхняя строка: номер — линия — метка */
+.tile-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 10px/1 var(--mono);
+  letter-spacing: .16em;
+  color: var(--muted);
+  transition: color .35s;
+}
+
+.tile-top .ln {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  transition: background .35s;
+}
+
+.tag {
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font: 400 9px/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* нижний блок: название и подпись */
+.tile-body { display: block; padding-right: 26px; }
+
+.tile-name {
+  display: block;
+  font: 500 clamp(16px, 1.9vw, 21px)/1.15 var(--sans);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.tile-cap {
+  display: block;
+  margin-top: 6px;
+  font: 400 10px/1.4 var(--mono);
+  letter-spacing: .01em;
+  color: var(--muted);
+  transition: color .35s;
+}
+
+/* стрелка в углу */
+.tile-go {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  font: 400 14px/1 var(--mono);
+  color: var(--muted);
+  transition: transform .4s var(--ease), color .35s;
+}
+
+/* ---------- Активная плитка: заливка светлым ---------- */
+a.tile:hover,
+a.tile:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #0a0a0b;
+  transform: translateY(-3px);
+  outline: none;
+}
+
+a.tile:hover .tile-top,
+a.tile:focus-visible .tile-top { color: rgba(10, 10, 11, .55); }
+
+a.tile:hover .tile-top .ln,
+a.tile:focus-visible .tile-top .ln { background: rgba(10, 10, 11, .18); }
+
+a.tile:hover .tile-cap,
+a.tile:focus-visible .tile-cap { color: rgba(10, 10, 11, .55); }
+
+a.tile:hover .tile-go,
+a.tile:focus-visible .tile-go {
+  transform: translate(2px, -2px);
+  color: #0a0a0b;
+}
+
+a.tile:active { transform: translateY(-1px); }
+
+/* ---------- Неактивная плитка ---------- */
+.tile.is-off {
+  cursor: not-allowed;
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, .16);
+  background: none;
+}
+
+.tile.is-off .tile-name { color: #8f8f97; }
+.tile.is-off .tile-top { color: var(--faint); }
+.tile.is-off .tag { color: #8a8a92; border-color: rgba(255, 255, 255, .16); }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 640px) {
+  body { place-items: start center; }
+  .tiles { grid-template-columns: 1fr; gap: 8px; }
+  .tile { aspect-ratio: 1.9 / 1; }
+  .tile-name { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="shell">
+  <header class="meta top">
+    <span class="mark"><i></i>wiki.f-arts.net</span>
+    <span>разделов — 03</span>
+  </header>
+
+  <div class="tiles" id="tiles" role="navigation" aria-label="Выбор вики"></div>
+
+  <footer class="meta bottom">
+    <span>выбери раздел</span>
+    <span id="status"></span>
+  </footer>
+</main>
+
+<noscript>
+  <p style="padding:16px;font:14px/1.6 sans-serif;color:#9a9aa2">
+    Без JavaScript плитки не отрисуются. Вики F-arts: <a href="f-arts/" style="color:#c9f24d">f-arts/</a>
+  </p>
+</noscript>
+
+<script>
+/* =====================================================
+   НАСТРОЙКА ПЛИТОК — правится только этот список.
+
+   name   — надпись на плитке (любая)
+   href   — папка с вики, лежит рядом с этим index.html
+   cap    — мелкая подпись под названием ("" — без подписи)
+   active — false → плитка серая, с пометкой «скоро», без ссылки
+   ===================================================== */
+
+const WIKIS = [
+  { name: "F-arts",       href: "f-arts/",       active: true,  cap: "миры и персонажи" },
+  { name: "Ori Protogen", href: "ori-protogen/", active: false, cap: "" },
+  { name: "SS14",         href: "ss14/",         active: false, cap: "" }
+];
+
+/* ---------- отрисовка (трогать не нужно) ---------- */
+const tiles = document.getElementById("tiles");
+
+tiles.innerHTML = WIKIS.map((w, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  const inner =
+    `<span class="tile-top">
+       <span>${num}</span>
+       <span class="ln"></span>
+       ${w.active ? "" : '<span class="tag">скоро</span>'}
+     </span>
+     <span class="tile-body">
+       <span class="tile-name">${w.name}</span>
+       ${w.cap ? `<span class="tile-cap">${w.cap}</span>` : ""}
+     </span>` +
+    (w.active ? '<span class="tile-go" aria-hidden="true">↗</span>' : "");
+
+  return w.active
+    ? `<a class="tile" href="${w.href}" style="--i:${i}">${inner}</a>`
+    : `<div class="tile is-off" role="link" aria-disabled="true" style="--i:${i}">${inner}</div>`;
+}).join("");
+
+document.getElementById("status").textContent =
+  `открыто ${WIKIS.filter(w => w.active).length} из ${WIKIS.length}`;
+
+/* старые ссылки вида #/worlds ведут в F-arts, чтобы ничего не сломалось */
+if (location.hash.startsWith("#/")) location.replace("f-arts/" + location.hash);
+</script>
+</body>
+</html>
