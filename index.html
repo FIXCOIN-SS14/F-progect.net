@@ -260,6 +260,36 @@ a.tile:active { transform: translateY(-1px); }
 .row .val.dark { color: var(--ink); }
 .row.author .val { color: var(--accent); }
 
+/* ---------- Секретная ссылка в авторе ---------- */
+.author-link {
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color .25s, text-shadow .25s;
+}
+
+.author-link:focus-visible {
+  outline: 1px dashed rgba(201, 242, 77, .55);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.author-link.pressed { text-shadow: 0 0 12px rgba(201, 242, 77, .55); }
+
+.ticks { display: inline-flex; gap: 3px; margin-left: 9px; }
+
+.ticks i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .9;
+  animation: tickIn .22s var(--ease) both;
+}
+
+@keyframes tickIn { from { transform: scale(0); opacity: 0; } }
+
 /* ---------- Телефон ---------- */
 @media (max-width: 640px) {
   body { align-items: flex-start; padding-top: 34px; }
@@ -306,7 +336,9 @@ a.tile:active { transform: translateY(-1px); }
     <div class="row author">
       <span>составитель</span>
       <span class="dots"></span>
-      <span class="val">OriTheProtogen</span>
+      <span class="val author-link" id="authorLink" role="button" tabindex="0"
+            aria-label="Автор — OriTheProtogen">OriTheProtogen</span>
+      <span class="ticks" id="ticks" aria-hidden="true"></span>
     </div>
     <div class="row">
       <span>разделов</span>
@@ -367,6 +399,47 @@ tiles.innerHTML = WIKIS.map((w, i) => {
 
 document.getElementById("status").textContent =
   `${WIKIS.filter(w => w.active).length} из ${WIKIS.length}`;
+
+/* =====================================================
+   Адрес закрытой страницы автора (Cloudflare Pages).
+   Пустая строка — пасхалка молчит.
+   ===================================================== */
+const SECRET_URL = "https://bio-creator.pages.dev/";
+
+/* пасхалка: пять кликов по имени автора открывают личную страницу */
+(() => {
+  const link = document.getElementById("authorLink");
+  const ticks = document.getElementById("ticks");
+  const NEED = 5;
+  let count = 0;
+  let timer = null;
+
+  function reset() {
+    count = 0;
+    ticks.innerHTML = "";
+    link.classList.remove("pressed");
+  }
+
+  function hit() {
+    if (!SECRET_URL) return;
+    count++;
+    ticks.innerHTML = "<i></i>".repeat(count);
+    link.classList.add("pressed");
+    clearTimeout(timer);
+
+    if (count >= NEED) {
+      timer = setTimeout(() => { window.location.href = SECRET_URL; }, 220);
+      return;
+    }
+
+    timer = setTimeout(reset, 1500);
+  }
+
+  link.addEventListener("click", hit);
+  link.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hit(); }
+  });
+})();
 
 /* старые ссылки вида #/worlds ведут в F-arts, чтобы ничего не сломалось */
 if (location.hash.startsWith("#/")) location.replace("f-arts/" + location.hash);
